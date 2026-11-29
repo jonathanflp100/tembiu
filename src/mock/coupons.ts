@@ -1,0 +1,68 @@
+import type { Coupon } from '../types';
+
+const now = Date.now();
+const pastIso = new Date(now - 30 * 86400000).toISOString();
+const futureIso = new Date(now + 180 * 86400000).toISOString();
+
+export const INITIAL_COUPONS: Coupon[] = [
+  {
+    id: 'coup_bienvenido10',
+    restaurantId: 'rest_don_pepe',
+    code: 'BIENVENIDO10',
+    type: 'percent',
+    value: 10,
+    minOrderGs: 30000,
+    firstOrderOnly: true,
+    maxUsesPerCustomer: 1,
+    maxTotalUses: 500,
+    currentUses: 24,
+    validFrom: pastIso,
+    validUntil: futureIso,
+    isActive: true,
+  },
+  {
+    id: 'coup_donpepe5000',
+    restaurantId: 'rest_don_pepe',
+    code: 'DONPEPE5000',
+    type: 'fixed',
+    value: 5000,
+    minOrderGs: 45000,
+    firstOrderOnly: false,
+    maxUsesPerCustomer: 3,
+    maxTotalUses: 200,
+    currentUses: 12,
+    validFrom: pastIso,
+    validUntil: futureIso,
+    isActive: true,
+  },
+  {
+    id: 'coup_enviogratis',
+    restaurantId: 'rest_don_pepe',
+    code: 'ENVIOGRATIS',
+    type: 'free_delivery',
+    value: 0,
+    minOrderGs: 40000,
+    firstOrderOnly: false,
+    maxUsesPerCustomer: 2,
+    maxTotalUses: 150,
+    currentUses: 19,
+    validFrom: pastIso,
+    validUntil: futureIso,
+    isActive: true,
+  },
+  {
+    id: 'coup_bella10',
+    restaurantId: 'rest_pizzeria_bella',
+    code: 'BIENVENIDO10',
+    type: 'percent',
+    value: 10,
+    minOrderGs: 35000,
+    firstOrderOnly: true,
+    maxUsesPerCustomer: 1,
+    maxTotalUses: 300,
+    currentUses: 0,
+    validFrom: pastIso,
+    validUntil: futureIso,
+    isActive: true,
+  },
+];

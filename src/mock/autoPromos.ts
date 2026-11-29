@@ -1,0 +1,45 @@
+import type { AutoPromo } from '../types';
+
+export const INITIAL_AUTO_PROMOS: AutoPromo[] = [
+  {
+    id: 'ap_dp_martes_2x1',
+    restaurantId: 'rest_don_pepe',
+    name: '2x1 en pizzas los martes',
+    description: 'Llevando 2 pizzas a la piedra, la segunda va sin cargo todos los martes.',
+    type: '2x1',
+    value: 0,
+    daysOfWeek: [2], // Martes
+    startTime: '18:00',
+    endTime: '23:30',
+    appliesTo: 'category',
+    categoryId: 'cat_dp_pizzas',
+    isActive: true,
+  },
+  {
+    id: 'ap_dp_happy_hour',
+    restaurantId: 'rest_don_pepe',
+    name: 'Happy hour 18–20h',
+    description: '15% OFF automático en bebidas y acompañamientos de 18:00 a 20:00.',
+    type: 'percent_off',
+    value: 15,
+    daysOfWeek: [0, 1, 2, 3, 4, 5, 6],
+    startTime: '18:00',
+    endTime: '20:00',
+    appliesTo: 'category',
+    categoryId: 'cat_dp_bebidas',
+    isActive: true,
+  },
+  {
+    id: 'ap_pb_miercoles_2x1',
+    restaurantId: 'rest_pizzeria_bella',
+    name: '2x1 en pizzas los miércoles',
+    description: 'Todos los miércoles de 18:30 a 23:30.',
+    type: '2x1',
+    value: 0,
+    daysOfWeek: [3],
+    startTime: '18:30',
+    endTime: '23:30',
+    appliesTo: 'all',
+    isActive: true,
+  },
+];

@@ -1,0 +1,6 @@
+{
+  "name": "Tembiú",
+  "description": "Plataforma SaaS multi-tenant de delivery propio para restaurantes de Paraguay, sin comisión por pedido.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

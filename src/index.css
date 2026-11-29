@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "DM Sans", -apple-system, sans-serif;
+  --color-tembiu: #E8590C;
+  --color-tembiu-dark: #C94A07;
+}
+
+:root {
+  --brand-primary: #E8590C;
+  --brand-primary-dark: #C94A07;
+  --brand-primary-soft: rgba(232, 89, 12, 0.1);
+  --brand-primary-fg: #FFFFFF;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars cleanly for horizontal category rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area bottom padding utility for mobile PWAs */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Leaflet map z-index containment so modals/sheets always sit above maps */
+.leaflet-container {
+  z-index: 10 !important;
+  font-family: var(--font-sans) !important;
+}
+.leaflet-pane,
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 10 !important;
+}
+
+@keyframes pending-border-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.9), 0 0 0 6px rgba(220, 38, 38, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.4), 0 0 0 10px rgba(220, 38, 38, 0);
+  }
+}
+
+.animate-pending-alert {
+  animation: pending-border-pulse 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Thermal Printer CSS (58mm & 80mm) */
+.thermal-print-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .thermal-print-root,
+  .thermal-print-root * {
+    visibility: visible !important;
+  }
+
+  .thermal-print-root {
+    display: block !important;
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: "Courier New", Courier, monospace !important;
+    line-height: 1.25 !important;
+    padding: 3mm !important;
+  }
+
+  .thermal-print-58mm {
+    width: 58mm !important;
+    font-size: 11px !important;
+  }
+
+  .thermal-print-80mm {
+    width: 80mm !important;
+    font-size: 12px !important;
+  }
+}
+
